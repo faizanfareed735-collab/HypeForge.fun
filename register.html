@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Register — HypeForge</title>
+  <meta
+    name="description"
+    content="Create your HypeForge creator or brand account."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <a href="index.html" class="logo">
+      HypeForge
+    </a>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="btn secondary">
+        Home
+      </a>
+
+      <a href="login.html" class="btn primary">
+        Login
+      </a>
+    </div>
+
+  </header>
+
+
+  <!-- REGISTER -->
+  <main>
+
+    <section class="auth-page">
+
+      <div class="auth-card">
+
+        <div class="auth-header">
+
+          <div class="badge">
+            JOIN HYPEFORGE
+          </div>
+
+          <h1>Create your account</h1>
+
+          <p>
+            Join HypeForge as a creator or brand and discover
+            new opportunities.
+          </p>
+
+        </div>
+
+
+        <form id="registerForm">
+
+          <!-- ACCOUNT TYPE -->
+
+          <div class="form-group">
+
+            <label for="accountType">
+              Account Type
+            </label>
+
+            <select id="accountType" name="accountType" required>
+
+              <option value="">
+                Select account type
+              </option>
+
+              <option value="creator">
+                Creator
+              </option>
+
+              <option value="brand">
+                Brand
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- NAME -->
+
+          <div class="form-group">
+
+            <label for="name">
+              Full Name / Brand Name
+            </label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+            >
+
+          </div>
+
+
+          <!-- EMAIL -->
+
+          <div class="form-group">
+
+            <label for="email">
+              Email
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            >
+
+          </div>
+
+
+          <!-- USERNAME -->
+
+          <div class="form-group">
+
+            <label for="username">
+              Username
+            </label>
+
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="@username"
+              required
+            >
+
+          </div>
+
+
+          <!-- PASSWORD -->
+
+          <div class="form-group">
+
+            <label for="password">
+              Password
+            </label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a password"
+              minlength="8"
+              required
+            >
+
+          </div>
+
+
+          <!-- CONFIRM PASSWORD -->
+
+          <div class="form-group">
+
+            <label for="confirmPassword">
+              Confirm Password
+            </label>
+
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm your password"
+              minlength="8"
+              required
+            >
+
+          </div>
+
+
+          <!-- TERMS -->
+
+          <label class="terms">
+
+            <input
+              type="checkbox"
+              id="terms"
+              required
+            >
+
+            <span>
+              I agree to the HypeForge terms and privacy policy.
+            </span>
+
+          </label>
+
+
+          <!-- BUTTON -->
+
+          <button
+            type="submit"
+            class="auth-button"
+          >
+            Create Account
+          </button>
+
+
+          <!-- MESSAGE -->
+
+          <div
+            id="registerMessage"
+            class="auth-message"
+          ></div>
+
+        </form>
+
+
+        <!-- LOGIN LINK -->
+
+        <div class="auth-footer">
+
+          Already have an account?
+
+          <a href="login.html">
+            Login
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-logo">
+      HypeForge
+    </div>
+
+    <p>
+      Where Creators Meet Opportunities.
+    </p>
+
+    <p class="copyright">
+      © 2026 HypeForge. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <!-- BASIC FRONTEND SCRIPT -->
+
+  <script>
+
+    const registerForm =
+      document.getElementById("registerForm");
+
+    const registerMessage =
+      document.getElementById("registerMessage");
+
+
+    registerForm.addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
+
+        const password =
+          document.getElementById("password").value;
+
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+
+        if (password !== confirmPassword) {
+
+          registerMessage.textContent =
+            "Passwords do not match.";
+
+          return;
+        }
+
+
+        registerMessage.textContent =
+          "Registration system will be connected to the backend later.";
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
